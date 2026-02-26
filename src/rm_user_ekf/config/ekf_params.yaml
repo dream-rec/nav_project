@@ -1,0 +1,25 @@
+#未启用-1213-lsq
+ekf_fusion_node:
+  ros__parameters:
+    # === 1. 对齐策略参数 ===
+    min_duration: 5.0       # 至少采集多久数据才开始计算 (秒)
+    enable_scale: true      # 是否计算尺度
+    min_spread: 0.1         # 激励检测：XY分布阈值
+    min_ratio: 0.05         # 激励检测：圆润度阈值 (越小越容易通过)
+    target_freq: 50.0       # EKF发布频率 (Hz)
+    
+    # === 2. 模式设置 ===
+    calibration_only: true  # true: 只做标定; false: 标定+融合
+    
+    # === 3. EKF 噪声参数 (协方差) ===
+    # 过程噪声 (Q) - 越大越信任观测，越小越平滑但滞后
+    Q_pos: 0.001
+    Q_angle: 0.005
+    
+    # 观测噪声 (R) - 越大越不信任 Ref，越小越强行拉向 Ref
+    R_odom_pos: 0.05
+    R_odom_ang: 0.01
+    
+    # 初始协方差 (P)
+    P_init_pos: 0.1
+    P_init_ang: 0.1

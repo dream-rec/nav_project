@@ -1,0 +1,89 @@
+# FAST-LIVO2 定位模式配置 (只输出里程计，不保存地图)
+/laserMapping:
+  ros__parameters:
+    common:
+      img_topic: "/camera/image_color"
+      use_compressed_img: false
+      lid_topic: "/livox/lidar"
+      imu_topic: "/livox/imu"
+      img_en: 1
+      lidar_en: 1
+      ros_driver_bug_fix: false
+
+    extrin_calib:
+      # lidar -> Imu
+      extrinsic_T: [-0.011, -0.02329, 0.04412] 
+      extrinsic_R: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]
+      # Camera -> Lidar (Rcl, Pcl)
+      Rcl: [ -0.035381,  -0.493832,   0.868840,
+              0.506988,   0.744227,   0.434856,
+             -0.861271,   0.449757,   0.223994]
+      Pcl: [ -0.929267,  -0.038615,   0.427892]
+
+    time_offset: 
+      imu_time_offset: 0.0
+      img_time_offset: 0.1
+      exposure_time_init: 0.0
+
+    preprocess:
+      point_filter_num: 2      # 增大下采样，减少计算量
+      filter_size_surf: 0.2    # 增大滤波尺寸
+      lidar_type: 1            # Livox Mid-360 (AVIA=1 for CustomMsg)
+      scan_line: 4
+      blind: 0.8
+
+    vio:
+      max_iterations: 4        # 减少迭代次数
+      outlier_threshold: 1000.0
+      img_point_cov: 100.0
+      patch_size: 8
+      patch_pyrimid_level: 3   # 减少金字塔层数
+      normal_en: true
+      raycast_en: false
+      inverse_composition_en: false
+      exposure_estimate_en: false  # 关闭曝光估计，减少计算
+      inv_expo_cov: 0.1
+
+    imu:
+      imu_en: true
+      imu_int_frame: 30
+      acc_cov: 0.5
+      gyr_cov: 0.3
+      b_acc_cov: 0.0001
+      b_gyr_cov: 0.0001
+
+    lio:
+      max_iterations: 4        # 减少迭代次数
+      dept_err: 0.02
+      beam_err: 0.05
+      min_eigen_value: 0.0025
+      voxel_size: 0.5
+      max_layer: 2
+      max_points_num: 50
+      layer_init_num: [5, 5, 5, 5, 5]
+
+    local_map:  
+      map_sliding_en: true     # 开启滑动窗口，节省内存
+      half_map_size: 50        # 减小地图范围
+      sliding_thresh: 8
+
+    uav:
+      imu_rate_odom: true      # 以 IMU 频率发布里程计，提高定位频率
+      gravity_align_en: false
+
+    publish:
+      dense_map_en: false      # 关闭稠密地图
+      pub_effect_point_en: false 
+      pub_plane_en: false
+      pub_scan_num: 2          # 减少发布频率
+      blind_rgb_points: 0.0
+
+    evo:
+      seq_name: "localization"
+      pose_output_en: false    # 关闭位姿输出到文件
+
+    pcd_save:
+      pcd_save_en: false       # 关闭 PCD 保存
+      colmap_output_en: false
+      filter_size_pcd: 0.02
+      interval: -1

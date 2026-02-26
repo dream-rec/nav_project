@@ -1,0 +1,21 @@
+/icp_registration:
+  ros__parameters:
+    use_sim_time: false 
+    rough_leaf_size: 0.4
+    refine_leaf_size: 0.1
+    pcd_path: "/home/zcf/Downloads/RMUL.pcd"
+    map_frame_id: "map"
+    odom_frame_id: "odom"
+    laser_frame_id: "livox_frame"
+    pointcloud_topic: "/livox/lidar/pointcloud"
+    thresh: 0.1
+    xy_offset: 0.2
+    yaw_offset: 30.0
+    yaw_resolution: 10.0
+    initial_pose: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] # x,y,z,roll,pitch,yaw
+    # 定时ICP参数
+    periodic_icp_enabled: true   # 开启定时ICP
+    periodic_icp_interval: 100   # 每100帧触发一次ICP（约10秒@10Hz点云）
+    # 安全阈值 - 防止电梯等退化环境导致ICP瞬移
+    max_translation_correction: 0.5  # 最大平移修正量 (米)
+    max_rotation_correction: 15.0    # 最大旋转修正量 (度)

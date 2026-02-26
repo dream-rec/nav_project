@@ -1,0 +1,11 @@
+/**:
+  ros__parameters:
+    # T265 话题命名空间前缀 (例如: camera -> /camera/pose/sample, /camera/odom/sample)
+    camera_name: "camera"
+    
+    # T265 参数(不需要更改)
+    device_type: "t265"
+    pose_fps: 200
+    enable_pose: true
+    enable_fisheye1: true
+    enable_fisheye2: true

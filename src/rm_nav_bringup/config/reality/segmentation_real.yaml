@@ -1,0 +1,28 @@
+ground_segmentation:
+  ros__parameters:
+    n_threads: 4                # number of threads to use.
+
+    r_min: 0.2                  # minimum point distance.
+    r_max: 50                   # maximum point distance.
+    n_bins: 120                 # number of radial bins.
+    n_segments: 360             # number of radial segments.
+
+    max_dist_to_line: 0.05      # 减小到5cm，更严格判定地面（原0.1）
+
+    sensor_height: 1.40         # REAL sensor height above ground.
+    min_slope: -0.4             # minimum slope of a ground line.
+    max_slope: 0.4              # maximum slope of a ground line.
+    max_fit_error: 0.05         # maximum error of a point during line fit.
+    long_threshold: 1.0         # distance between points after which they are considered far from each other.
+    max_long_height: 0.05       # 减小到5cm，避免把较低障碍物当作地面（原0.1）
+    max_start_height: 0.3       # 减小到30cm，更严格的地面起始判定（原0.5）
+    line_search_angle: 0.8      # how far to search in angular direction to find a line [rad].
+
+    gravity_aligned_frame: ""   # Frame which has its z axis aligned with gravity. (Sensor frame if empty.)
+
+    latch: false                # latch output topics or not
+    visualize: false            # visualize segmentation result - USE ONLY FOR DEBUGGING
+
+    input_topic: "/livox/lidar/pointcloud"
+    obstacle_output_topic: "segmentation/obstacle"
+    ground_output_topic: "segmentation/ground"

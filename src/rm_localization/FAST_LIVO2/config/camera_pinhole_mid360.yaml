@@ -1,0 +1,15 @@
+/laserMapping:
+  ros__parameters:
+    camera:
+      cam_model: Pinhole
+      cam_width: 1920
+      cam_height: 1080
+      scale: 1.0
+      cam_fx: 946.7955022879607
+      cam_fy: 948.822797378808
+      cam_cx: 902.9810845382918
+      cam_cy: 633.6626363815509
+      cam_d0: -0.9216630953925239
+      cam_d1: -4.477331969405676
+      cam_d2: 0.05312336073378608
+      cam_d3: -0.02062586788730588

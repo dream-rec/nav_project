@@ -1,0 +1,23 @@
+/map_switch_node:
+  ros__parameters:
+    # 当前楼层和目标楼层
+    current_floor: "B"
+    target_floor: "A"
+    service_timeout_sec: 10.0
+
+    # ==================== 楼层 30 配置 ====================
+    floor_A:
+      yaml: "/home/jetson/workspace/PB_RMSimulation/src/rm_nav_bringup/map/indoor.yaml"
+      pcd: "/home/jetson/workspace/PB_RMSimulation/src/rm_nav_bringup/PCD/indoor_1_dense.pcd"
+      init_pose: [4.54, -3.59, 1.59]  # x, y, yaw (弧度)
+
+    # ==================== 楼层 1 配置 ====================
+    floor_B:
+      # yaml: "/home/jetson/workspace/PB_RMSimulation/src/rm_nav_bringup/map/indoor.yaml"
+      # pcd: "/home/jetson/workspace/PB_RMSimulation/src/rm_nav_bringup/PCD/indoor_1_dense.pcd"
+      # init_pose: [4.54, -3.59, 1.59]  # x, y, yaw (弧度)
+      yaml: "/home/jetson/workspace/PB_RMSimulation/src/rm_nav_bringup/map/floor1_yaw0.yaml"
+      pcd: "/home/jetson/workspace/PB_RMSimulation/src/rm_nav_bringup/PCD/floor1_dense.pcd"
+      init_pose: [0.13, 0.29, 0.003]  # x, y, yaw (弧度)
+      # init_pose: [4.50,1.97,-3.11] # 1
+      # init_pose: [0.27,0.17,-1.69] # 2
